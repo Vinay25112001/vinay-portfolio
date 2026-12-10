@@ -1,0 +1,366 @@
+/* vinayreddy.me, the workbench film.
+   The film carries the page: one long take along a walnut bench in a night hangar, scrubbed by scrolling.
+   The words sit over the held frames in the lamp-lit dark, so the palette is taken from the render:
+   paper #f3eee6 (text), dust #bdb2a3 (secondary), lamp #ffc982 (links, the current stop),
+   hangar #0e1522 (the page after the film). Coral #ff9a7a only marks the energy-only error.
+   One family, Archivo, used at two widths: condensed for titles, normal for reading. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --paper: #f3eee6;
+  --dust: #bdb2a3;
+  --lamp: #ffc982;
+  --hangar: #0e1522;
+  --coral: #ff9a7a;
+  --rule: rgba(243, 238, 230, 0.16);
+  --shade: 6, 7, 10;
+
+  --t-xs: 0.8125rem;
+  --t-sm: 0.875rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.3rem;
+  --t-lg: 1.65rem;
+  --t-title: clamp(2.3rem, 4.4vw, 4.25rem);
+  --t-hero: clamp(2.9rem, 6.6vw, 6.4rem);
+
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--hangar);
+  color: var(--paper);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: var(--t-base);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; }
+a { color: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: fixed; left: var(--gutter); top: -4rem; z-index: 40;
+  background: var(--paper); color: #111; padding: 0.5rem 0.9rem; border-radius: 3px; text-decoration: none;
+}
+.skip:focus-visible { top: 1rem; }
+
+/* ---------------------------------------------------------------- header */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: 30;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 1.1rem var(--gutter) 2.2rem;
+  background: linear-gradient(rgba(var(--shade), 0.6), rgba(var(--shade), 0));
+  pointer-events: none;
+}
+.top a { pointer-events: auto; text-decoration: none; }
+.mark { font-stretch: 72%; font-weight: 620; font-size: 1.05rem; letter-spacing: 0.01em; }
+.top ul { display: flex; gap: clamp(0.9rem, 2vw, 1.6rem); list-style: none; }
+.top li a { color: var(--dust); font-size: var(--t-sm); }
+.top li a:hover { color: var(--paper); }
+.top nav { display: flex; align-items: center; gap: clamp(0.9rem, 2vw, 1.6rem); }
+/* the sun/moon switch: the icon is the mode it switches to */
+.theme {
+  pointer-events: auto; appearance: none; background: none; border: 0; border-radius: 50%;
+  padding: 0.3rem; margin: -0.3rem; color: var(--dust); cursor: pointer; line-height: 0;
+}
+.theme:hover { color: var(--paper); }
+.theme svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun circle { fill: none; }
+[data-theme="light"] .theme .sun, [data-theme="dark"] .theme .moon { display: none; }
+
+/* ---------------------------------------------------------------- the film */
+.film { position: relative; }
+.stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+  background: #050608 url("media/stills/stop-0.webp") 64% 50% / cover no-repeat;
+}
+.screen { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.stage.live .screen { opacity: 1; }
+/* the opening loop (the rotors turning), laid over the still with the same crop */
+.stage .loop { position: absolute; opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+.stage .loop.on { opacity: 1; }
+/* two shades: from the left, under the words, and from the bottom. At the certificate wall the left
+   one fades out (--side, set by the script) so the frames on that side are not darkened. */
+.scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(var(--shade), 0.45) 0%, rgba(var(--shade), 0) 28%);
+}
+.scrim::before {
+  content: ""; position: absolute; inset: 0; opacity: var(--side, 1);
+  background: linear-gradient(90deg, rgba(var(--shade), 0.8) 0%, rgba(var(--shade), 0.55) 30%, rgba(var(--shade), 0) 58%);
+}
+.grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.stop { position: absolute; inset: 0; pointer-events: none; opacity: var(--o, 0); visibility: hidden; }
+.stop.on { visibility: visible; }
+.stop.on .words, .stop.on .credit { pointer-events: auto; }
+.stop .still { display: none; }
+
+.words {
+  position: absolute; left: var(--gutter); top: 50%;
+  width: min(33rem, 40vw);
+  transform: translateY(calc(-50% + var(--dy, 0px)));
+}
+.hero .words { top: auto; bottom: 13vh; width: min(46rem, 62vw); transform: translateY(var(--dy, 0px)); }
+.finale .words { width: min(34rem, 42vw); }
+.stop.wall .words { top: auto; bottom: 1.6rem; width: min(30rem, 44vw); transform: translateY(var(--dy, 0px)); }
+.stop.wall h2 { font-size: clamp(1.6rem, 2.1vw, 2.1rem); margin-bottom: 0.4rem; }
+.stop.wall .words p { margin-bottom: 0.3rem; }
+.stop.wall .links { margin-top: 0.4rem; }
+/* at the wall the rail keeps its marks but not its label, which would sit on a frame */
+.stage.at-hot .rail a span { opacity: 0; }
+
+/* the frames on the wall: invisible buttons laid over the held picture (placed by the script) */
+.hot { position: absolute; inset: 0; visibility: hidden; }
+.stage.at-hot .stop.on .hot { visibility: visible; }
+.hs {
+  position: absolute; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in;
+  pointer-events: auto; border-radius: 2px;
+}
+.hs::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 201, 130, 0); transition: box-shadow 0.2s ease;
+}
+.hs:hover::after, .hs:focus-visible::after { box-shadow: 0 0 0 2px var(--lamp); }
+.hs:focus-visible { outline: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+.connect { list-style: none; display: grid; gap: 0.5rem; margin-top: 1.6rem; }
+.connect a {
+  color: var(--lamp); font-size: var(--t-md); font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+}
+.connect a:hover { text-decoration-thickness: 2px; }
+
+/* the zoom view: the certificate grows out of its frame on the wall */
+.viewer {
+  max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--paper); overflow: hidden;
+}
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer::backdrop { background: rgba(6, 7, 10, 0.86); backdrop-filter: blur(6px); }
+.viewer[open] { display: grid; place-items: center; }
+.viewer figure {
+  display: grid; justify-items: center; gap: 1.1rem;
+  padding: clamp(3.5rem, 7vh, 5rem) var(--gutter) clamp(1.5rem, 4vh, 2.5rem);
+}
+.viewer img {
+  width: auto; max-width: min(92vw, 78rem); max-height: 72vh; border-radius: 2px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55); transform-origin: 0 0;
+}
+.viewer figcaption { text-align: center; max-width: 44rem; }
+.viewer h2 { font-stretch: 72%; font-weight: 620; font-size: var(--t-lg); line-height: 1.15; text-wrap: balance; }
+.viewer .org { color: var(--dust); margin-top: 0.3rem; }
+.viewer .links { justify-content: center; margin-top: 0.6rem; }
+.viewer .close {
+  position: absolute; top: 1.1rem; right: var(--gutter); padding: 0.35rem 0; border: 0; background: none;
+  color: var(--paper); font: inherit; font-size: var(--t-sm); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+}
+.viewer .close:hover { color: var(--lamp); }
+
+.kicker { color: var(--lamp); font-size: var(--t-sm); font-weight: 500; margin-bottom: 0.9rem; }
+.stop h1, .stop h2 {
+  font-stretch: 68%; font-weight: 640; line-height: 0.98; letter-spacing: -0.005em;
+  font-size: var(--t-title); margin-bottom: 1.15rem; text-wrap: balance;
+}
+.stop h1 { font-size: var(--t-hero); line-height: 0.94; }
+.words p { margin-bottom: 0.85rem; text-wrap: pretty; }
+.lede { font-size: var(--t-md); line-height: 1.45; max-width: 36rem; }
+.cue { color: var(--dust); font-size: var(--t-sm); margin-top: 1.8rem; }
+.credit {
+  position: absolute; right: var(--gutter); bottom: 1.4rem; max-width: 24rem;
+  color: var(--dust); font-size: var(--t-xs); text-align: right; line-height: 1.45;
+}
+
+.facts { list-style: none; margin: 1.1rem 0; border-top: 1px solid var(--rule); }
+.facts li { padding: 0.45rem 0; border-bottom: 1px solid var(--rule); color: var(--dust); font-size: var(--t-sm); }
+.facts b { color: var(--paper); font-weight: 600; margin-right: 0.3rem; }
+b.warn { color: var(--coral); font-weight: 650; }
+b.plain { font-weight: 600; }
+
+.inset { margin: 1.1rem 0 0.4rem; max-width: 22rem; }
+.inset img { width: 100%; border-radius: 3px; background: #fff; }
+.inset figcaption, .figs figcaption { color: var(--dust); font-size: var(--t-xs); margin-top: 0.45rem; line-height: 1.4; }
+.inset.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; max-width: 27rem; }
+.inset.trio img { aspect-ratio: 4 / 3; object-fit: cover; background: #222; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.1rem; }
+.links a, .papers a, .contact-links a {
+  color: var(--lamp); font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+}
+.links a:hover, .papers a:hover, .contact-links a:hover { text-decoration-thickness: 2px; }
+.note { color: var(--dust); font-size: var(--t-xs); }
+
+/* the stops, as a scale down the right edge */
+.rail { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); z-index: 5; }
+.rail ol { list-style: none; display: grid; gap: 0.5rem; justify-items: end; }
+.rail a {
+  display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0 0.2rem 1rem;
+  color: rgba(243, 238, 230, 0.5); font-size: var(--t-xs); text-decoration: none;
+}
+/* only the current stop is named, so the scale never covers the bench; hover or focus names the others */
+.rail a span { opacity: 0; transition: opacity 0.25s ease; text-shadow: 0 0 6px rgba(var(--shade), 0.9); }
+.rail a[aria-current="step"] span, .rail a:hover span, .rail a:focus-visible span { opacity: 1; }
+.rail a::after { content: ""; width: 12px; height: 1px; background: currentColor; transition: width 0.3s ease; }
+.rail a:hover { color: var(--paper); }
+.rail a[aria-current="step"] { color: var(--paper); }
+.rail a[aria-current="step"]::after { width: 28px; background: var(--lamp); }
+.loading { color: var(--dust); font-size: 0.75rem; margin-top: 1rem; text-align: right; min-height: 1.2em; }
+
+/* preview only: facts the owner still has to confirm */
+.tbc { text-decoration: underline dotted #f2b35e; text-decoration-thickness: 2px; text-underline-offset: 0.25em; cursor: help; }
+
+/* ---------------------------------------------------------------- the page after the film */
+.page { position: relative; background: var(--hangar); }
+.section { max-width: 92rem; margin: 0 auto; padding: clamp(4rem, 9vw, 7.5rem) var(--gutter) 0; }
+.section > h2, .sub, .contact h2 {
+  font-stretch: 68%; font-weight: 640; line-height: 1; letter-spacing: -0.005em;
+  font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 1.1rem;
+}
+.sub { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.section, .sub { scroll-margin-top: 4.5rem; }      /* clear of the fixed header when a link jumps here */
+h3.sub { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+.intro { color: var(--dust); max-width: 40rem; margin-bottom: 3rem; }
+.when { color: var(--lamp); font-size: var(--t-sm); margin-bottom: 0.45rem; }
+
+.paper.lead { max-width: 54rem; }
+.paper.lead h3 { font-size: var(--t-lg); font-weight: 600; line-height: 1.22; margin-bottom: 0.6rem; text-wrap: balance; }
+.paper.lead p { margin-bottom: 0.9rem; }
+.by { color: var(--dust); }
+.figs {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 2.2rem 1.6rem; margin-top: 2.6rem; width: min(84rem, calc(100vw - 2 * var(--gutter)));
+}
+.figs img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #fff; border-radius: 3px; }
+
+.papers, .jobs, .schools { list-style: none; }
+.papers {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 2.6rem 3rem; margin-top: 4.5rem; padding-top: 2.6rem; border-top: 1px solid var(--rule);
+}
+.papers h3, .jobs h3, .schools h3 { font-size: var(--t-md); font-weight: 600; line-height: 1.25; margin-bottom: 0.45rem; }
+.papers p:not(.when), .jobs p:not(.when), .jobs ul, .schools p { color: var(--dust); }
+
+.jobs > li { display: grid; grid-template-columns: 12rem minmax(0, 46rem); column-gap: 2.5rem; padding: 1.8rem 0; border-top: 1px solid var(--rule); }
+.jobs > li > *:not(.when) { grid-column: 2; }
+.jobs > li > .when { grid-row: 1 / span 4; }
+.jobs .where { margin-bottom: 0.6rem; }
+.jobs ul { padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+.schools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem 3rem; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
+.skills dt { font-weight: 600; margin-bottom: 0.35rem; }
+.skills dd { color: var(--dust); }
+/* the certificates again, as the framed pictures on the wall: black moulding, white mat, the scan.
+   Each opens the same zoom view as the wall (without JavaScript, the original file). */
+.gallery {
+  list-style: none; display: grid; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 2.8rem 2.4rem; margin-top: 2.2rem;
+}
+.framed { display: grid; gap: 0.85rem; color: inherit; text-decoration: none; cursor: zoom-in; }
+.framed .frame {
+  display: block; padding: clamp(0.55rem, 1.1vw, 0.8rem);
+  background: #eeebe5; border: 9px solid #141414; border-radius: 2px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28), 0 0 0 1px #2b2b2b, 0 16px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.framed img { width: 100%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.framed .cap b { display: block; font-weight: 600; font-size: var(--t-sm); line-height: 1.35; }
+.framed .cap span { display: block; color: var(--dust); font-size: var(--t-xs); margin-top: 0.15rem; }
+.framed:hover .frame { transform: translateY(-3px); box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28), 0 0 0 1px #2b2b2b, 0 22px 38px rgba(0, 0, 0, 0.55); }
+.framed:hover .cap b { color: var(--lamp); }
+.framed:focus-visible { outline: none; }
+.framed:focus-visible .frame { outline: 2px solid var(--lamp); outline-offset: 5px; }
+
+.contact { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 34rem); gap: 3rem; align-items: end; padding-bottom: clamp(4rem, 8vw, 6rem); }
+.contact .photo { border-radius: 4px; }
+.contact p { color: var(--dust); margin-bottom: 1.4rem; }
+.contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+
+.foot { max-width: 92rem; margin: 0 auto; padding: 2rem var(--gutter) 3.5rem; border-top: 1px solid var(--rule); color: var(--dust); font-size: var(--t-xs); }
+.foot p { max-width: 52rem; }
+
+/* ---------------------------------------------------------------- smaller screens */
+@media (max-height: 760px) and (min-width: 761px) {
+  .stop .inset { display: none; }
+}
+@media (max-width: 1100px) {
+  .rail a span { display: none; }
+  .rail a::after { width: 14px; height: 2px; }
+}
+@media (max-width: 760px) {
+  .top ul { display: none; }
+  .scrim {
+    background: linear-gradient(0deg, rgba(var(--shade), 0.9) 0%, rgba(var(--shade), 0.66) 40%, rgba(var(--shade), 0) 66%);
+  }
+  .words, .hero .words, .finale .words {
+    left: var(--gutter); right: var(--gutter); width: auto;
+    top: auto; bottom: 1.6rem; transform: translateY(var(--dy, 0px));
+  }
+  .stop h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .stop .inset, .stop .facts, .credit, .rail { display: none; }
+  .stop.wall .words { bottom: 1.6rem; }
+  .connect a { font-size: 1.05rem; }
+  .words p { font-size: 1rem; }
+  .lede { font-size: 1.1rem; }
+  .jobs > li { grid-template-columns: 1fr; }
+  .jobs > li > *:not(.when), .jobs > li > .when { grid-column: 1; grid-row: auto; }
+  .contact { grid-template-columns: 1fr; }
+  .contact .photo { max-width: 12rem; }
+}
+
+/* ---------------------------------------------------------------- light mode
+   The morning film keeps the words-over-picture treatment (pale words over a shade, as at night). The page
+   after it turns to daylight on the hangar's concrete, with the morning sun deepened to an ink that reads
+   on it (5:1 and better): navy ink #18212c, slate #535c66, sun #9a4a0c, concrete #ebe7e0. The header
+   follows whichever it sits over. */
+[data-theme="light"] body { background: #ebe7e0; }
+[data-theme="light"] .page,
+[data-theme="light"] .top.over-page {
+  --paper: #18212c;
+  --dust: #535c66;
+  --lamp: #9a4a0c;
+  --hangar: #ebe7e0;
+  --rule: rgba(24, 33, 44, 0.16);
+  --shade: 235, 231, 224;
+}
+[data-theme="light"] .top.over-page { color: var(--paper); }
+[data-theme="light"] .page { color: var(--paper); }      /* text that inherits its colour takes the page's ink */
+[data-theme="light"] .stage { background-image: url("media/stills/day-stop-0.webp"); }
+
+/* ---------------------------------------------------------------- without JavaScript: stills and words in order */
+.no-js .film { height: auto !important; }
+.no-js .stage { position: static; height: auto; background: none; overflow: visible; }
+.no-js .screen, .no-js .scrim, .no-js .grain, .no-js .rail, .no-js .hot { display: none; }
+.no-js .stop { position: relative; opacity: 1; visibility: visible; padding: 5rem var(--gutter) 1rem; }
+.no-js .stop .still { display: block; width: 100%; max-width: 64rem; margin-bottom: 1.6rem; border-radius: 3px; }
+.no-js .words, .no-js .hero .words { position: static; transform: none; width: auto; max-width: 40rem; }
+.no-js .credit { position: static; text-align: left; margin-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rail a::after, .rail a span, .hs::after, .framed .frame, .stage .loop { transition: none; }
+}
