@@ -86,11 +86,19 @@ a { color: inherit; }
 
 /* ---------------------------------------------------------------- the film */
 .film { position: relative; }
+/* On a phone the browser's bars slide away as the reader scrolls, and the screen grows. The stage is
+   as tall as the screen with the bars gone (lvh), so it never changes size and never leaves a band of
+   page below it; --lift is how much of its foot the bars cover at the moment (0 once they have gone),
+   and whatever sits at the foot of the stage is raised by that much. */
 .stage {
   position: sticky; top: 0;
-  height: 100vh; height: 100svh;
+  height: 100vh; height: 100lvh;
+  --lift: 0px;
   overflow: hidden;
   background: #050608 url("media/stills/stop-0.webp") 64% 50% / cover no-repeat;
+}
+@supports (height: 100dvh) {
+  .stage { --lift: calc(100lvh - 100dvh); }
 }
 .screen { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .stage.live .screen { opacity: 1; }
@@ -118,13 +126,13 @@ a { color: inherit; }
 .stop .still { display: none; }
 
 .words {
-  position: absolute; left: var(--gutter); top: 50%;
+  position: absolute; left: var(--gutter); top: calc(50% - var(--lift) / 2);
   width: min(33rem, 40vw);
   transform: translateY(calc(-50% + var(--dy, 0px)));
 }
-.hero .words { top: auto; bottom: 13vh; width: min(46rem, 62vw); transform: translateY(var(--dy, 0px)); }
+.hero .words { top: auto; bottom: calc(13vh + var(--lift)); width: min(46rem, 62vw); transform: translateY(var(--dy, 0px)); }
 .finale .words { width: min(34rem, 42vw); }
-.stop.wall .words { top: auto; bottom: 1.6rem; width: min(30rem, 44vw); transform: translateY(var(--dy, 0px)); }
+.stop.wall .words { top: auto; bottom: calc(1.6rem + var(--lift)); width: min(30rem, 44vw); transform: translateY(var(--dy, 0px)); }
 .stop.wall h2 { font-size: clamp(1.6rem, 2.1vw, 2.1rem); margin-bottom: 0.4rem; }
 .stop.wall .words p { margin-bottom: 0.3rem; }
 .stop.wall .links { margin-top: 0.4rem; }
@@ -190,7 +198,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .lede { font-size: var(--t-md); line-height: 1.45; max-width: 36rem; }
 .cue { color: var(--dust); font-size: var(--t-sm); margin-top: 1.8rem; }
 .credit {
-  position: absolute; right: var(--gutter); bottom: 1.4rem; max-width: 24rem;
+  position: absolute; right: var(--gutter); bottom: calc(1.4rem + var(--lift)); max-width: 24rem;
   color: var(--dust); font-size: var(--t-xs); text-align: right; line-height: 1.45;
 }
 
@@ -215,7 +223,7 @@ b.plain { font-weight: 600; }
 .note { color: var(--dust); font-size: var(--t-xs); }
 
 /* the stops, as a scale down the right edge */
-.rail { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); z-index: 5; }
+.rail { position: absolute; right: var(--gutter); top: calc(50% - var(--lift) / 2); transform: translateY(-50%); z-index: 5; }
 .rail ol { list-style: none; display: grid; gap: 0.5rem; justify-items: end; }
 .rail a {
   display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0 0.2rem 1rem;
@@ -274,6 +282,38 @@ h3.sub { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
 .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
 .skills dt { font-weight: 600; margin-bottom: 0.35rem; }
 .skills dd { color: var(--dust); }
+/* software and courses: one case study a row, the words beside real screens (or, for the podcast studio,
+   which has no screen to show, the five steps an episode goes through) */
+.work { display: grid; gap: clamp(3.5rem, 7vw, 6rem); margin-top: 1rem; }
+.case {
+  display: grid; grid-template-columns: minmax(0, 31rem) minmax(0, 1fr); gap: 2.2rem clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start; padding-top: 2.6rem; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem;
+}
+.case h3 { font-size: var(--t-lg); font-weight: 600; line-height: 1.2; margin-bottom: 0.75rem; text-wrap: balance; }
+.case-words > p:not(.when):not(.links) { margin-bottom: 1rem; }
+.points { list-style: none; display: grid; gap: 0.7rem; margin: 1.2rem 0 1.3rem; color: var(--dust); }
+.points li { position: relative; padding-left: 1.15rem; }
+.points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.5rem; height: 1px; background: var(--lamp); }
+.shots { display: grid; gap: 1.6rem; }
+.shots figure { display: grid; gap: 0.6rem; }
+.shots img {
+  width: 100%; height: auto; border-radius: 6px; background: #0b0f16;
+  box-shadow: 0 0 0 1px var(--rule), 0 20px 44px rgba(0, 0, 0, 0.32);
+}
+.shots figcaption { color: var(--dust); font-size: var(--t-sm); }
+.shots.phones { grid-template-columns: 1fr 1fr; max-width: 34rem; }
+.shots.wide { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.6rem; margin-top: 0.6rem; }
+.shots.phones img { border-radius: 18px; }
+.steps { list-style: none; counter-reset: step; display: grid; gap: 1.5rem; padding: 0.4rem 0 0 0.8rem; max-width: 34rem; }
+.steps li { counter-increment: step; display: grid; align-content: start; gap: 0.35rem; padding: 0 0 0 1.5rem; border-left: 2px solid var(--rule); position: relative; }
+.steps li::before {
+  content: counter(step); position: absolute; top: 0; left: -0.8rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.75rem; font-weight: 600; background: var(--hangar); color: var(--lamp);
+  box-shadow: inset 0 0 0 1.5px var(--lamp);
+}
+.steps b { font-size: var(--t-md); font-weight: 600; line-height: 1.5rem; }
+.steps span { color: var(--dust); font-size: var(--t-sm); line-height: 1.45; }
+
 /* the certificates again, as the framed pictures on the wall: black moulding, white mat, the scan.
    Each opens the same zoom view as the wall (without JavaScript, the original file). */
 .gallery {
@@ -309,6 +349,11 @@ h3.sub { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
   .stop .inset { display: none; }
 }
 @media (max-width: 1100px) {
+  .case { grid-template-columns: minmax(0, 1fr); }
+  .case-words { max-width: 46rem; }
+  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0.8rem 0 0; max-width: none; }
+  .steps li { border-left: 0; border-top: 2px solid var(--rule); padding: 1.1rem 1rem 0 0; }
+  .steps li::before { top: -0.8rem; left: 0; }
   .rail a span { display: none; }
   .rail a::after { width: 14px; height: 2px; }
 }
@@ -319,15 +364,19 @@ h3.sub { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
   }
   .words, .hero .words, .finale .words {
     left: var(--gutter); right: var(--gutter); width: auto;
-    top: auto; bottom: 1.6rem; transform: translateY(var(--dy, 0px));
+    top: auto; bottom: calc(1.6rem + var(--lift)); transform: translateY(var(--dy, 0px));
   }
   .stop h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
   .stop .inset, .stop .facts, .credit, .rail { display: none; }
-  .stop.wall .words { bottom: 1.6rem; }
+  .stop.wall .words { bottom: calc(1.6rem + var(--lift)); }
   .connect a { font-size: 1.05rem; }
   .words p { font-size: 1rem; }
   .lede { font-size: 1.1rem; }
   .jobs > li { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: 0.4rem 0 0 0.8rem; }
+  .shots.wide { grid-template-columns: minmax(0, 1fr); }
+  .steps li { border-top: 0; border-left: 2px solid var(--rule); padding: 0 0 0 1.5rem; }
+  .steps li::before { top: 0; left: -0.8rem; }
   .jobs > li > *:not(.when), .jobs > li > .when { grid-column: 1; grid-row: auto; }
   .contact { grid-template-columns: 1fr; }
   .contact .photo { max-width: 12rem; }

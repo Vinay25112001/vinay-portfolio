@@ -38,7 +38,8 @@ SUN_AZ = float(os.environ.get('SUN_AZ', '75.0'))      # degrees from +x towards 
 # carved frame, brass plaque: it read as a memorial)
 PORTRAIT_STYLE = os.environ.get('PORTRAIT_STYLE', 'modern')
 # the title over the certificates: halo-lit brushed-gold letters in the site's heading face ('' = none)
-WALL_TITLE = os.environ.get('WALL_TITLE', '')       # morning sun: degrees above the horizon; azimuth from +x towards +y (the door)
+WALL_TITLE = os.environ.get('WALL_TITLE', '')
+DAY_TITLE_RGB, DAY_TITLE_ROUGH = '0.86,0.32,0.0', '0.40'      # the morning film's gold (chosen by a look test)
 TEX = os.path.join(WORK, 'tex')
 IMG = os.path.join(WORK, 'img')
 
@@ -1041,7 +1042,11 @@ def wall_title(body, cx, face_y, z):
     size = float(os.environ.get('WALL_TITLE_SIZE', '0.12'))
     off = float(os.environ.get('WALL_TITLE_OFF', '0.03'))          # how far the letters stand off the felt
     if 'title_gold' not in MAT:
-        MAT['title_gold'] = principled('title gold', (0.86, 0.52, 0.16), 0.34, metal=1.0)
+        # in the morning the sky and the white roof light the letters so brightly that the 0.86 gold reads as
+        # cream: the day film takes a deeper gold (WALL_TITLE_RGB / WALL_TITLE_ROUGH override either film's)
+        rgb = os.environ.get('WALL_TITLE_RGB') or ('0.86,0.52,0.16' if LIGHT == 'night' else DAY_TITLE_RGB)
+        rough = os.environ.get('WALL_TITLE_ROUGH') or ('0.34' if LIGHT == 'night' else DAY_TITLE_ROUGH)
+        MAT['title_gold'] = principled('title gold', tuple(float(v) for v in rgb.split(',')), float(rough), metal=1.0)
         hm = bpy.data.materials.new('title halo')
         hm.use_nodes = True
         hb = hm.node_tree.nodes['Principled BSDF']

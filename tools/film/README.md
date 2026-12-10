@@ -88,6 +88,18 @@ readers who ask for reduced motion or Save-Data.
 
 The stop frames in `film.json` must match the `data-frame` attributes in `index.html`.
 
+Then add the phone rendition, an upright 720 x 1080 window of every frame cut around each stop's
+`data-focus` (encode.py rewrites `film.json` without it, so run this after it, for both films):
+
+```
+python3 tools/film/portrait.py "$FLEET_SHARE/projects/vinay-portfolio/film/frames1920" media index.html
+python3 tools/film/portrait.py "$FLEET_SHARE/projects/vinay-portfolio/film/frames1920_day" media index.html --tag day
+```
+
+A screen narrower than 2:3 (a phone held upright, or one showing the desktop site) plays it: the full
+1080 px height for about the bytes of the 1280 rendition. If a stop's `data-focus` changes, cut it again;
+until then the page sees the mismatch and plays the 16:9 renditions.
+
 ## The certificate wall and the portrait
 
 The wall stop's page (`index.html`, `#stop-8`) has one `.hs` button per framed certificate; `film.js`

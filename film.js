@@ -100,11 +100,15 @@
   }
   function paint(src, f, crisp) {
     if (!crisp && f === hold) return;                           // the crisp still of this frame is up
-    var sw = src.videoWidth || src.naturalWidth || src.width, sh = src.videoHeight || src.naturalHeight || src.height;
+    var sw = src.videoWidth || src.naturalWidth || src.displayWidth || src.width, sh = src.videoHeight || src.naturalHeight || src.displayHeight || src.height;
     if (!sw || !sh) return;
     var cw = canvas.width, ch = canvas.height;
     var s = Math.max(cw / sw, ch / sh), dw = sw * s, dh = sh * s;
-    var dx = Math.min(0, Math.max(cw - dw, cw / 2 - focusFor(f) * dw));
+    var foc = focusFor(f);
+    // the phone rendition is an upright window of each frame (crop.x is its left edge in the full frame):
+    // place the same point of the scene at the same place on the screen. Stills are always whole frames.
+    if (cut && !src.naturalWidth) foc = (foc * cut.crop.of - cut.crop.x[Math.round(f)]) / sw;
+    var dx = Math.min(0, Math.max(cw - dw, cw / 2 - foc * dw));
     try { ctx.drawImage(src, dx, (ch - dh) / 2, dw, dh); } catch (e) { return; }
     lastSrc = src; lastFrame = f;
     stage.dataset.frame = f;
@@ -178,7 +182,7 @@
   // scroll comes to rest on a stop, the lossless still of that very frame (same camera, same light)
   // replaces it, so the screens read sharply; the next move goes back to the video.
   var crisp = {};
-  var crispSmall = Math.max(window.innerWidth, window.innerHeight) < 1000;
+  var crispSmall = saveData;          // a phone's canvas is 1,700 px tall or more: the 960 still would be soft
   function crispImg(i) {
     var img = crisp[i];
     if (!img) {
@@ -203,7 +207,7 @@
   // ------------------------------------------------------------------ engines
   function Stills() {
     this.imgs = {};
-    this.small = Math.max(window.innerWidth, window.innerHeight) < 1000;
+    this.small = saveData;
   }
   Stills.prototype.show = function (f) {
     var i = 0, bd = Infinity;
@@ -263,11 +267,20 @@
   };
   Codec.prototype.ready = function (i) { var p = this.P[i]; return p[0] + p[1] <= this.got; };
   Codec.prototype.keyBefore = function (i) { while (i > 0 && !this.P[i][2]) i--; return i; };
+  // While the decoder is behind the scroll, the picture still moves: any decoded frame between the one on
+  // the canvas and the one the scroll asks for is shown (never one past it, which would step back after).
+  function toward(i, t) { return i === t || (i !== lastFrame && (i - lastFrame) * (t - i) >= 0); }
   Codec.prototype.show = function (i) {
     this.dir = i >= this.target ? 1 : -1;
     this.target = i;
-    var bm = this.cache.get(i);
-    if (bm) paint(bm, i);
+    var bm = this.cache.get(i), best = -1, bd = Infinity;
+    if (!bm) {
+      this.cache.forEach(function (b, j) {
+        var d = Math.abs(i - j);
+        if (d < bd && toward(j, i)) { bd = d; best = j; }
+      });
+      if (best >= 0) paint(this.cache.get(best), best);
+    } else paint(bm, i);
     this.pump();
   };
   Codec.prototype.pump = function () {
@@ -302,7 +315,7 @@
   Codec.prototype.out = function (vf) {
     var self = this, i = Math.round(vf.timestamp / US);
     if (typeof createImageBitmap !== 'function') {
-      if (i === this.target) paint(vf, i);
+      if (toward(i, this.target)) paint(vf, i);
       vf.close();
       return;
     }
@@ -312,10 +325,10 @@
       var old = self.cache.get(i);
       if (old && old !== bm) old.close();
       self.cache.set(i, bm);
-      if (i === self.target) paint(bm, i);
+      if (toward(i, self.target)) paint(bm, i);
       self.trim();
     }, function () {
-      if (i === self.target) paint(vf, i);
+      if (toward(i, self.target)) paint(vf, i);
       vf.close();
     });
   };
@@ -376,18 +389,40 @@
   }
 
   // ------------------------------------------------------------------ choosing an engine
-  var engine = null, manifest = null, mode = 'film';
+  var engine = null, manifest = null, mode = 'film', cut = null, rend = null;
+  // A phone asking for the desktop site lays the page out 980 px wide, but it is still a phone: its
+  // screen, not its layout, says so. It gets the lighter film (13 MB, not 33), which it decodes twice as
+  // fast; the stops still swap in the sharp still when the scroll comes to rest.
+  var touchPhone = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches &&
+    window.screen && Math.min(screen.width, screen.height) < 600);
   function pickRendition(M) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var need = Math.max(window.innerWidth, window.innerHeight * 16 / 9) * dpr;
-    var phone = Math.max(window.innerWidth, window.innerHeight) < 1000;
-    var rs = M.renditions.slice().sort(function (a, b) { return b.w - a.w; });
+    var phone = touchPhone || Math.max(window.innerWidth, window.innerHeight) < 1000;
+    var upright = cutFor(M);
+    if (upright && stage.clientWidth * upright.h <= stage.clientHeight * upright.w) return upright;
+    var rs = M.renditions.filter(function (r) { return !r.crop; }).sort(function (a, b) { return b.w - a.w; });
     if (phone || need < 1500) return rs[rs.length - 1];
     return rs[0];
+  }
+  // The upright rendition (tools/film/portrait.py) for a screen narrower than it, as a phone held upright:
+  // the whole height of the frame at full resolution, only the part of it a phone shows. It was cut for the
+  // stops' focus at the time; if the page's stops have moved since, it is not used.
+  function cutFor(M) {
+    var r = null;
+    M.renditions.forEach(function (x) { if (x.crop) r = x; });
+    if (!r || !r.focus || r.focus.length !== S.length || r.crop.x.length !== M.frames) return null;
+    for (var i = 0; i < S.length; i++) if (Math.abs(S[i].focus - r.focus[i]) > 1e-6) return null;
+    return r;
+  }
+  function useRendition(r) {
+    rend = r; cut = r.crop ? r : null;
+    stage.dataset.film = r.src;
   }
   function useVideo() {
     if (engine) engine.stop();
     var r = pickRendition(manifest);
+    useRendition(r);
     var probe = document.createElement('video');
     if (!probe.canPlayType('video/mp4; codecs="' + r.codec + '"')) { useStills(); return; }
     engine = new Video('media/' + r.src, useStills);
@@ -405,6 +440,7 @@
     mode = (reduceMQ.matches || saveData) ? 'still' : 'film';
     if (mode === 'still' || !manifest) { useStills(); return; }
     var r = pickRendition(manifest);
+    useRendition(r);
     if (!('VideoDecoder' in window) || !('EncodedVideoChunk' in window)) { useVideo(); return; }
     VideoDecoder.isConfigSupported({ codec: r.codec, description: b64(r.description) }).then(function (sup) {
       if (!sup.supported) { useVideo(); return; }
@@ -564,9 +600,22 @@
   window.addEventListener('scroll', headerOver, { passive: true });
   headerOver();
   var lastH = stage.clientHeight;
+  var turned = 0;
   window.addEventListener('resize', function () {
-    if (stage.clientHeight !== lastH) { lastH = stage.clientHeight; layout(); }
+    if (stage.clientHeight !== lastH) {
+      // the film's length is counted in screen heights, so a new screen height (a phone turned sideways, a
+      // window resized) moves every stop: keep the reader at the same place in the film, or on the page after it
+      var r0 = film.getBoundingClientRect(), p0 = -r0.top / unit, past = -r0.bottom;
+      lastH = stage.clientHeight; layout();
+      var top = window.scrollY + film.getBoundingClientRect().top;
+      if (p0 > 0 && p0 < total) window.scrollTo(0, Math.round(top + p0 * unit));
+      else if (past > 0) window.scrollTo(0, Math.round(top + film.offsetHeight + past));
+    }
     size(); kick();
+    clearTimeout(turned);
+    turned = setTimeout(function () {
+      if (manifest && rend && mode === 'film' && !!pickRendition(manifest).crop !== !!rend.crop) start();
+    }, 300);
   });
   var onReduce = function () { start(); };
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
