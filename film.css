@@ -152,6 +152,7 @@ a { color: inherit; }
 }
 .hs:hover::after, .hs:focus-visible::after { box-shadow: 0 0 0 2px var(--lamp); }
 .hs:focus-visible { outline: none; }
+.hs.badge::after { border-radius: 50%; }          /* the badges are round medals on the wall */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 .connect { list-style: none; display: grid; gap: 0.5rem; margin-top: 1.6rem; }
@@ -249,7 +250,7 @@ b.plain { font-weight: 600; }
   font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 1.1rem;
 }
 .sub { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
-.section, .sub { scroll-margin-top: 4.5rem; }      /* clear of the fixed header when a link jumps here */
+.section, .sub, .cfd { scroll-margin-top: 4.5rem; }      /* clear of the fixed header when a link jumps here */
 h3.sub { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
 .intro { color: var(--dust); max-width: 40rem; margin-bottom: 3rem; }
 .when { color: var(--lamp); font-size: var(--t-sm); margin-bottom: 0.45rem; }
@@ -335,6 +336,11 @@ h3.sub { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
 .framed:hover .cap b { color: var(--lamp); }
 .framed:focus-visible { outline: none; }
 .framed:focus-visible .frame { outline: 2px solid var(--lamp); outline-offset: 5px; }
+/* the course badges: round medals in a satin-gold rim, smaller than the framed certificates */
+.gallery.badges { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 13rem)); }
+.medal .frame { padding: 0; border: 5px solid #c99a4e; border-radius: 50%; background: none; overflow: hidden; }
+.medal img { border-radius: 50%; box-shadow: none; }
+.medal:focus-visible .frame { outline-offset: 4px; }
 
 .contact { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 34rem); gap: 3rem; align-items: end; padding-bottom: clamp(4rem, 8vw, 6rem); }
 .contact .photo { border-radius: 4px; }
@@ -413,3 +419,6 @@ h3.sub { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
 @media (prefers-reduced-motion: reduce) {
   .rail a::after, .rail a span, .hs::after, .framed .frame, .stage .loop { transition: none; }
 }
+
+/* the CFD pictures keep their own shape and ground: no white letterbox round a solver's blue backdrop */
+.cfd-figs img { aspect-ratio: auto; background: none; }

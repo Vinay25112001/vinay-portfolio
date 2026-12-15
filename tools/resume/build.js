@@ -1,15 +1,19 @@
-// Prints resume.html to the PDF the site links to, then checks it the way an applicant tracking
-// system reads it: the extracted text must hold every section and contact detail, in order, with no
-// stray characters from the icons.
-//   NODE_PATH=<dir with playwright-core> node tools/resume/build.js
+// Prints a resume to PDF, then checks it the way an applicant tracking system reads it: the extracted
+// text must hold every section and contact detail, in order, with no stray characters from the icons.
+// Two versions share the same facts: resume.html (systems engineering roles, the PDF the site links to)
+// and resume-design.html (design, CFD and CAD roles). A change to a shared part goes into both.
+//   NODE_PATH=<dir with playwright-core> node tools/resume/build.js                         the site's PDF
+//   NODE_PATH=<dir with playwright-core> node tools/resume/build.js resume-design.html <out.pdf>
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright-core');
-const here = __dirname, out = path.join(here, '..', '..', 'Vinay_Kumar_Reddy_Sirigireddy_Resume.pdf');
+const here = __dirname;
+const src = path.resolve(here, process.argv[2] || 'resume.html');
+const out = path.resolve(process.argv[3] || path.join(here, '..', '..', 'Vinay_Kumar_Reddy_Sirigireddy_Resume.pdf'));
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-gpu'] });
   const page = await browser.newPage();
-  await page.goto('file://' + path.join(here, 'resume.html'), { waitUntil: 'networkidle' });
+  await page.goto('file://' + src, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({ path: out, format: 'Letter', printBackground: true, preferCSSPageSize: true, tagged: true, outline: false });
   await browser.close();

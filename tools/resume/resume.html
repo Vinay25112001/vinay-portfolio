@@ -83,7 +83,7 @@
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">Aerospace systems engineer (M.S., Wright State University, 2026) working across aircraft design and model-based systems engineering: eVTOL conceptual sizing, SysML v1 and v2 architecture, ARP 4761A safety assessment, and CAD (CSWP). My research on sizing the battery for hover produced a thesis, an SSRN preprint and two manuscripts under review. I also build the software and courses around it: eVTOL Sizer, a SysML v2 course and its web app, and offline AI studios for podcasts and documentaries.</p>
+  <p class="summary">Aerospace systems engineer (M.S., Wright State University, 2026) working across aircraft design and model-based systems engineering: eVTOL conceptual sizing, SysML v1 and v2 architecture, ARP 4761A safety assessment, and CAD (CSWP). My research on sizing the battery for hover produced a thesis, an SSRN preprint and two manuscripts under review. I also build the software and courses around it: eVTOL Sizer, a SysML v2 course and its web app, and offline AI studios for podcasts and films.</p>
 </section>
 
 <section>
@@ -104,8 +104,8 @@
   <dl class="skills">
     <dt>Systems engineering</dt><dd>MBSE; SysML v1 and v2 (BDD, IBD, PAR, REQ, STM, ACT, UC); CATIA Magic / Cameo Systems Modeler; OMG SysML v2 Pilot Implementation; requirements decomposition and traceability; CONOPS; interface definition; trade studies; V&amp;V planning; digital thread</dd>
     <dt>Safety</dt><dd>ARP 4761A (FHA, FMEA, FTA, CCA); ARP 4754A; FAA 14 CFR Parts 23 and 27; working awareness of MIL-STD-882, DO-178C and DO-254</dd>
-    <dt>Design and analysis</dt><dd>Conceptual sizing (weight, power, energy); eVTOL and distributed electric propulsion; aircraft performance; MATLAB/Simulink; OpenVSP; XFOIL; ANSYS; Cradle CFD; HyperWorks (HyperMesh); NASA CEA; AGI STK</dd>
-    <dt>CAD</dt><dd>SOLIDWORKS (CSWP, CSWA); CATIA V5; AutoCAD; Fusion 360; GD&amp;T; tolerance stack-ups; drawing standards</dd>
+    <dt>Design and analysis</dt><dd>Conceptual sizing (weight, power, energy); eVTOL and distributed electric propulsion; aircraft performance; MATLAB/Simulink; OpenVSP; XFOIL; ANSYS; Cradle CFD scFLOW (meshing, mesh-independence studies); HyperWorks (HyperMesh); NASA CEA; AGI STK</dd>
+    <dt>CAD</dt><dd>SOLIDWORKS (CSWP, CSWA); CATIA V5; AutoCAD; Fusion 360; GD&amp;T; tolerance stack-ups</dd>
     <dt>Software</dt><dd>Python; MATLAB; JavaScript and TypeScript; React and React Native; FastAPI; Git and GitHub Actions; ffmpeg; Blender; local open-weight AI models; AI-assisted development</dd>
     <dt>Languages</dt><dd>English and Hindi (full professional); Telugu (native); Tamil</dd>
   </dl>
@@ -129,7 +129,7 @@
       <li>Developed a dual-constraint sizing framework that sizes the battery for both mission energy and peak hover power; it predicted maximum take-off weight (MTOW) within 1.6% for three industry eVTOL aircraft (Wisk Cora 0.98%, Joby S4 1.28%, BETA ALIA-250 1.51%) and removed the 72.4% MTOW underestimate of energy-only sizing.</li>
       <li>Identified energy-only battery sizing as a Category I hazard through a functional hazard assessment: a 1,247 kg MTOW underestimate that left no hover thrust margin, resolved by the dual-constraint formulation.</li>
       <li>Automated airworthiness checks for 17 design configurations by writing FAA 14 CFR Part 23 (Amendment 64) constraints as Boolean expressions in SysML parametric blocks, co-simulated with MATLAB/Simulink; each safety requirement carries a unique ID traced to the design parameters it constrains, so every configuration has an auditable pass or fail.</li>
-      <li>Built a ten-diagram SysML fault-propagation model of a hybrid lift + cruise / tiltrotor eVTOL that traces motor, inverter and battery failures through propulsion and flight control and verifies each containment boundary per ARP 4761A FHA and FMEA.</li>
+      <li>Built a ten-diagram SysML fault-propagation model of a hybrid lift + cruise / tiltrotor eVTOL that traces motor, inverter and battery failures through propulsion and flight control and verifies each containment boundary (ARP 4761A FHA, FMEA).</li>
     </ul>
   </div>
   <div class="entry">
@@ -141,7 +141,7 @@
   <div class="entry">
     <div class="line"><span><b>STK Mission Analysis Intern</b> | SS Technologies, Bengaluru, India</span><span class="when">Nov 2021 – Feb 2022</span></div>
     <ul class="b">
-      <li>Modeled satellite orbits and multi-aircraft trajectories in AGI STK; checked coverage and link geometry against mission requirements.</li>
+      <li>Modeled satellite orbits and multi-aircraft trajectories in AGI STK; checked coverage and link geometry against the mission.</li>
     </ul>
   </div>
   <div class="entry">
@@ -195,9 +195,15 @@
     </ul>
   </div>
   <div class="entry">
+    <div class="line"><span><b>CFD studies in Cradle CFD scFLOW</b>, graduate coursework (ME 6340) | Wright State University</span><span class="when">Feb – Apr 2024</span></div>
+    <ul class="b">
+      <li>Glider at 60 mph from 0 to 10 degrees, mesh independence first: lift coefficient 0.20 to 0.43, separation traced with oil flow. NASA three-element high-lift airfoil at 16 degrees: 10 to 100 prism layers, forces within 1.5% from 70 layers on.</li>
+    </ul>
+  </div>
+  <div class="entry">
     <div class="line"><span><b>20-seat business jet</b>, B.S. capstone | OpenVSP, SOLIDWORKS</span><span class="when">2022 – 2023</span></div>
     <ul class="b">
-      <li>Conceptual design from the first weight estimate to layout and preliminary structural sizing, benchmarked against the Gulfstream G500.</li>
+      <li>Conceptual design from the first weight estimate to layout and structural sizing, against the Gulfstream G500.</li>
     </ul>
   </div>
 </section>
@@ -212,10 +218,11 @@
 </section>
 
 <section>
-  <h2>Certifications</h2>
+  <h2>Certifications and Badges</h2>
   <ul class="b">
-    <li><b>SOLIDWORKS:</b> CSWP; Drawing Tools Professional; CSWA; Additive Manufacturing Associate; 3D Swym Associate.</li>
+    <li><b>SOLIDWORKS:</b> CSWP; Drawing Tools Professional; CSWA; Sustainability, Additive Manufacturing and 3D Swym Associate.</li>
     <li>STK (SS Technologies); Python for Data Science and AI (IBM); Product Development and Systems Engineering (Udemy); Aircraft Performance; Manufacturing Process Technology I and II (NPTEL); AutoCAD (Verzeo). Member of ASME.</li>
+    <li><b>Badges:</b> Claude Code 101; Claude Code in Action (Claude Academy, 2026).</li>
   </ul>
 </section>
 

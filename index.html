@@ -34,19 +34,81 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Vinay Kumar Reddy Sirigireddy",
+  "@type": "ProfilePage",
+  "@id": "https://vinayreddy.me/#page",
   "url": "https://vinayreddy.me/",
-  "jobTitle": "Aerospace systems engineer",
-  "alumniOf": [
-    {"@type": "CollegeOrUniversity", "name": "Wright State University"},
-    {"@type": "CollegeOrUniversity", "name": "Bharath Institute of Higher Education and Research"}
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/in/vinay-kumar-reddy-sirigireddy-ba98a82ba",
-    "https://github.com/Vinay25112001",
-    "https://evtolsizer.live/"
-  ]
+  "name": "Vinay Kumar Reddy Sirigireddy, aerospace systems engineer",
+  "dateModified": "2026-12-14",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://vinayreddy.me/#person",
+    "name": "Vinay Kumar Reddy Sirigireddy",
+    "givenName": "Vinay Kumar Reddy",
+    "familyName": "Sirigireddy",
+    "alternateName": "Vinay Reddy",
+    "url": "https://vinayreddy.me/",
+    "image": "https://vinayreddy.me/media/photo-contact.jpg",
+    "description": "Aerospace systems engineer at Wright State University: eVTOL sizing, ARP 4761A safety modeling in SysML, CFD and CAD, and the software and courses that teach it.",
+    "jobTitle": "Aerospace systems engineer",
+    "worksFor": {
+      "@type": "CollegeOrUniversity",
+      "name": "Wright State University",
+      "url": "https://www.wright.edu/"
+    },
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Wright State University"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Bharath Institute of Higher Education and Research"
+      }
+    ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "degree",
+        "name": "Master of Science, Aerospace Systems Engineering",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Wright State University"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "degree",
+        "name": "Bachelor of Science, Aeronautical Engineering",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Bharath Institute of Higher Education and Research"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "certification",
+        "name": "Certified SOLIDWORKS Professional (CSWP)",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Dassault Systèmes"
+        }
+      }
+    ],
+    "knowsAbout": [
+      "Model-based systems engineering",
+      "SysML v2",
+      "eVTOL aircraft sizing",
+      "ARP 4761A safety assessment",
+      "Computational fluid dynamics",
+      "Aircraft design",
+      "SOLIDWORKS"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/vinay-kumar-reddy-sirigireddy-ba98a82ba",
+      "https://github.com/Vinay25112001",
+      "https://evtolsizer.live/"
+    ]
+  }
 }
 </script>
 </head>
@@ -158,7 +220,7 @@
           <img src="assets/img/hoverbike-fea.webp" alt="Finite-element displacement plot of the duct under flight loads." width="410" height="288" loading="lazy">
           <img src="assets/img/hoverbike-prototype.webp" alt="The built hoverbike prototype." width="410" height="352" loading="lazy">
         </div>
-        <p class="links"><a href="Hoverbike_Propulsion_Research_IJISRT.pdf">Read the paper (PDF)</a></p>
+        <p class="links"><a href="Hoverbike_Propulsion_Research_IJISRT.pdf">Read the paper (PDF)</a> <a href="#cfd">See the rotor CFD</a></p>
       </div>
     </article>
 
@@ -200,23 +262,26 @@
         <p>Select a frame to see it up close.</p>
         <p class="links"><a href="#certificates">See every frame</a></p>
       </div>
-      <div class="hot" role="group" aria-label="Frames on the wall">
+      <div class="hot" role="group" aria-label="Frames and badges on the wall">
           <button class="hs" type="button" data-id="solidworks-pro" data-org="Dassault Systèmes" data-href="certs/solidworks-pro.pdf"><span class="vh">SOLIDWORKS Professional (CSWP)</span></button>
           <button class="hs" type="button" data-id="solidworks-draw" data-org="Dassault Systèmes" data-href="certs/solidworks-draw.pdf"><span class="vh">SOLIDWORKS Drawing Tools Professional</span></button>
-          <button class="hs" type="button" data-id="solidworks-assoc" data-org="Dassault Systèmes" data-href="certs/solidworks-assoc.pdf"><span class="vh">SOLIDWORKS Associate (CSWA)</span></button>
-          <button class="hs" type="button" data-id="additive-mfg" data-org="Dassault Systèmes" data-href="certs/additive-mfg.pdf"><span class="vh">Additive Manufacturing Associate</span></button>
-          <button class="hs" type="button" data-id="3d-swym" data-org="Dassault Systèmes" data-href="certs/3d-swym.pdf"><span class="vh">3D Swym Associate</span></button>
-          <button class="hs" type="button" data-id="python-ibm" data-org="IBM" data-href="certs/python-ibm.pdf"><span class="vh">Python for Data Science and AI</span></button>
-          <button class="hs" type="button" data-id="stk-cert" data-org="SS Technologies" data-href="certs/stk-cert.pdf"><span class="vh">Systems Tool Kit (STK)</span></button>
-          <button class="hs" type="button" data-id="product-dev" data-org="Udemy" data-href="certs/product-dev.jpg"><span class="vh">Product Development and Systems Engineering</span></button>
-          <button class="hs" type="button" data-id="aircraft-perf" data-org="NPTEL" data-href="certs/aircraft-perf.jpg"><span class="vh">Aircraft Performance</span></button>
-          <button class="hs" type="button" data-id="mfg-process" data-org="NPTEL" data-href="certs/mfg-process.jpg"><span class="vh">Manufacturing Process Technology I and II</span></button>
-          <button class="hs" type="button" data-id="autocad-cert" data-org="Verzeo" data-href="certs/autocad-cert.jpg"><span class="vh">AutoCAD</span></button>
-          <button class="hs" type="button" data-id="mars-propulsion" data-org="MARS Exploration" data-href="certs/mars-propulsion.pdf"><span class="vh">Advanced propulsion internship</span></button>
-          <button class="hs" type="button" data-id="abyom-rocket" data-org="ABYOM SpaceTech and Defence" data-href="certs/abyom-rocket.jpg"><span class="vh">Rocket Science Orientation Program</span></button>
-          <button class="hs" type="button" data-id="ncrtat-conf" data-org="Bharath Institute of Higher Education and Research" data-href="certs/ncrtat-conf.pdf"><span class="vh">Conference presentation, NCRTAT 2023</span></button>
+          <button class="hs badge" type="button" data-id="claude-code-101" data-org="Claude Academy course badge, December 2026" data-href="https://academy.claude.com/verify/619df23ad358acd0056124da9abd176b" data-cta="Verify the badge"><span class="vh">Claude Code 101</span></button>
           <button class="hs" type="button" data-id="ssrn-preprint" data-org="Preprint on SSRN, 2026" data-href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6662520"><span class="vh">A MATLAB–MBSE Integrated Sizing Framework for eVTOL Aircraft</span></button>
           <button class="hs" type="button" data-id="ijisrt-hoverbike" data-org="IJISRT vol. 8, issue 7, July 2023" data-href="Hoverbike_Propulsion_Research_IJISRT.pdf"><span class="vh">Design and Fabrication of Hoverbike</span></button>
+          <button class="hs badge" type="button" data-id="claude-code-action" data-org="Claude Academy course badge, December 2026" data-href="https://academy.claude.com/verify/2f4f08e7244314626c85a1212ca0c089" data-cta="Verify the badge"><span class="vh">Claude Code in action</span></button>
+          <button class="hs" type="button" data-id="stk-cert" data-org="SS Technologies" data-href="certs/stk-cert.pdf"><span class="vh">Systems Tool Kit (STK)</span></button>
+          <button class="hs" type="button" data-id="product-dev" data-org="Udemy" data-href="certs/product-dev.jpg"><span class="vh">Product Development and Systems Engineering</span></button>
+          <button class="hs" type="button" data-id="solidworks-assoc" data-org="Dassault Systèmes" data-href="certs/solidworks-assoc.pdf"><span class="vh">SOLIDWORKS Associate (CSWA)</span></button>
+          <button class="hs" type="button" data-id="solidworks-sustain" data-org="Dassault Systèmes" data-href="certs/solidworks-sustain.pdf"><span class="vh">SOLIDWORKS Sustainability Associate</span></button>
+          <button class="hs" type="button" data-id="aircraft-perf" data-org="NPTEL" data-href="certs/aircraft-perf.jpg"><span class="vh">Aircraft Performance</span></button>
+          <button class="hs" type="button" data-id="mfg-process" data-org="NPTEL" data-href="certs/mfg-process.jpg"><span class="vh">Manufacturing Process Technology I and II</span></button>
+          <button class="hs" type="button" data-id="additive-mfg" data-org="Dassault Systèmes" data-href="certs/additive-mfg.pdf"><span class="vh">Additive Manufacturing Associate</span></button>
+          <button class="hs" type="button" data-id="3d-swym" data-org="Dassault Systèmes" data-href="certs/3d-swym.pdf"><span class="vh">3D Swym Associate</span></button>
+          <button class="hs" type="button" data-id="abyom-rocket" data-org="ABYOM SpaceTech and Defence" data-href="certs/abyom-rocket.jpg"><span class="vh">Rocket Science Orientation Program</span></button>
+          <button class="hs" type="button" data-id="ncrtat-conf" data-org="Bharath Institute of Higher Education and Research" data-href="certs/ncrtat-conf.pdf"><span class="vh">Conference presentation, NCRTAT 2023</span></button>
+          <button class="hs" type="button" data-id="mars-propulsion" data-org="MARS Exploration" data-href="certs/mars-propulsion.pdf"><span class="vh">Advanced propulsion internship</span></button>
+          <button class="hs" type="button" data-id="autocad-cert" data-org="Verzeo" data-href="certs/autocad-cert.jpg"><span class="vh">AutoCAD</span></button>
+          <button class="hs" type="button" data-id="python-ibm" data-org="IBM" data-href="certs/python-ibm.pdf"><span class="vh">Python for Data Science and AI</span></button>
       </div>
     </article>
 
@@ -320,6 +385,23 @@
       <p>A full conceptual sizing cycle, from the first weight estimate through configuration layout to preliminary structural sizing, benchmarked against the Gulfstream G500. OpenVSP and SOLIDWORKS.</p>
     </li>
   </ul>
+
+  <article class="cfd" id="cfd" aria-labelledby="cfd-h">
+    <h3 class="sub" id="cfd-h">Flow studies in Cradle CFD</h3>
+    <p class="intro">Three steady turbulent-flow studies in Cradle CFD's scFLOW solver, each mesh checked before its results were used.</p>
+    <dl class="skills">
+      <div><dt>Hoverbike rotors</dt><dd>The <a href="#stop-4">hoverbike</a>'s four overlapping propellers in one steady run. Each overlapping pair drives a single column of downwash.</dd></div>
+      <div><dt>Glider, 0° to 10°</dt><dd>A glider at 60 mph through six angles of attack, octree-refined to level 14 at the skin with six prism layers, the mesh settled at 0° first. The lift coefficient rose from 0.20 to 0.43 while drag more than tripled, from 0.030 to 0.098; surface oil-flow lines show separation where the wing meets the fuselage, growing with angle. Graduate course ME 6340 at Wright State, February 2024.</dd></div>
+      <div><dt>Three-element airfoil</dt><dd>The slat, main element and flap of NASA's two-dimensional high-lift verification case at 16°. A near-wall study from 10 to 100 prism layers (99,536 to 141,924 nodes, residuals below 10<sup>−6</sup>): from 70 layers on, lift and drag moved by less than 1.5%. ME 6340, April 2024.</dd></div>
+    </dl>
+    <div class="figs cfd-figs">
+      <figure><img src="media/fig/cfd-hover-side.webp" alt="Side section through one pair of hoverbike rotors, coloured by vertical velocity: two blue columns of downwash under the discs." width="890" height="542" loading="lazy"><figcaption>Hoverbike: vertical velocity in a section through the rotors. Blue is downwash, to about 6 m/s.</figcaption></figure>
+      <figure><img src="media/fig/cfd-hover-plane.webp" alt="Horizontal plane through the four overlapping rotor discs, coloured by vertical velocity, with the blades cut by the plane." width="890" height="542" loading="lazy"><figcaption>Hoverbike: the same field in a plane through the four discs.</figcaption></figure>
+      <figure><img src="media/fig/cfd-glider-10.webp" alt="The glider at 10 degrees, surface coloured by pressure with oil-flow lines; the lines swirl where the wing meets the fuselage." width="1348" height="742" loading="lazy"><figcaption>Glider at 10°: surface pressure and oil-flow lines.</figcaption></figure>
+      <figure><img src="media/fig/cfd-glider-sweep.webp" alt="Six views of the glider at 0 to 10 degrees, coloured by surface pressure, the nose stagnation region in red." width="793" height="373" loading="lazy"><figcaption>Glider: surface pressure from 0° to 10°.</figcaption></figure>
+      <figure><img src="media/fig/cfd-airfoil-mesh.webp" alt="The three-element airfoil's mesh: polyhedral cells with thin prism layers wrapped round the slat, main element and flap." width="934" height="453" loading="lazy"><figcaption>Three-element airfoil: prism layers round the slat, main element and flap.</figcaption></figure>
+    </div>
+  </article>
 </section>
 
 <section id="software" class="section" aria-labelledby="software-h">
@@ -464,7 +546,7 @@
   <dl class="skills">
     <div><dt>Safety and standards</dt><dd>ARP 4761A (FHA, FMEA, FTA, CCA), ARP 4754A, FAA 14 CFR Parts 23 and 27. Working awareness of MIL-STD-882, DO-178C and DO-254.</dd></div>
     <div><dt>Systems engineering</dt><dd>SysML v1 and v2 (BDD, IBD, PAR, REQ, STM, ACT, UC), CATIA Magic / Cameo Systems Modeler, requirements traceability, interface definition, V&amp;V planning, digital thread.</dd></div>
-    <div><dt>Analysis and simulation</dt><dd>MATLAB/Simulink, OpenVSP, XFOIL, ANSYS, Cradle CFD, HyperWorks (HyperMesh), NASA CEA, AGI STK.</dd></div>
+    <div><dt>Analysis and simulation</dt><dd>MATLAB/Simulink, OpenVSP, XFOIL, ANSYS, Cradle CFD (scFLOW), HyperWorks (HyperMesh), NASA CEA, AGI STK.</dd></div>
     <div><dt>Design</dt><dd>SOLIDWORKS (CSWP), CATIA V5, AutoCAD, Fusion 360. GD&amp;T and tolerancing.</dd></div>
     <div><dt>Software</dt><dd>MATLAB, Python, JavaScript and React for engineering web tools.</dd></div>
     <div><dt>Languages</dt><dd>English and Hindi (full professional), Telugu (native), Tamil. Member of ASME.</dd></div>
@@ -490,6 +572,10 @@
     <li><a class="framed" href="certs/solidworks-assoc.pdf" data-id="solidworks-assoc" data-name="SOLIDWORKS Associate (CSWA)" data-org="Dassault Systèmes">
       <span class="frame"><img src="media/certs/thumb/solidworks-assoc.webp" alt="" width="640" height="453" loading="lazy"></span>
       <span class="cap"><b>SOLIDWORKS Associate (CSWA)</b><span>Dassault Systèmes</span></span>
+    </a></li>
+    <li><a class="framed" href="certs/solidworks-sustain.pdf" data-id="solidworks-sustain" data-name="SOLIDWORKS Sustainability Associate" data-org="Dassault Systèmes">
+      <span class="frame"><img src="media/certs/thumb/solidworks-sustain.webp" alt="" width="640" height="452" loading="lazy"></span>
+      <span class="cap"><b>SOLIDWORKS Sustainability Associate</b><span>Dassault Systèmes</span></span>
     </a></li>
     <li><a class="framed" href="certs/additive-mfg.pdf" data-id="additive-mfg" data-name="Additive Manufacturing Associate" data-org="Dassault Systèmes">
       <span class="frame"><img src="media/certs/thumb/additive-mfg.webp" alt="" width="640" height="453" loading="lazy"></span>
@@ -534,6 +620,17 @@
     <li><a class="framed" href="certs/ncrtat-conf.pdf" data-id="ncrtat-conf" data-name="Conference presentation, NCRTAT 2023" data-org="Bharath Institute of Higher Education and Research">
       <span class="frame"><img src="media/certs/thumb/ncrtat-conf.webp" alt="" width="640" height="443" loading="lazy"></span>
       <span class="cap"><b>Conference presentation, NCRTAT 2023</b><span>Bharath Institute of Higher Education and Research</span></span>
+    </a></li>
+  </ul>
+  <h3 class="sub badges-h" id="badges">Course badges</h3>
+  <ul class="gallery badges">
+    <li><a class="framed medal" href="https://academy.claude.com/verify/619df23ad358acd0056124da9abd176b" data-id="claude-code-101" data-name="Claude Code 101" data-org="Claude Academy course badge, December 2026" data-cta="Verify the badge">
+      <span class="frame"><img src="media/certs/thumb/claude-code-101.webp" alt="" width="480" height="480" loading="lazy"></span>
+      <span class="cap"><b>Claude Code 101</b><span>Claude Academy, December 2026</span></span>
+    </a></li>
+    <li><a class="framed medal" href="https://academy.claude.com/verify/2f4f08e7244314626c85a1212ca0c089" data-id="claude-code-action" data-name="Claude Code in action" data-org="Claude Academy course badge, December 2026" data-cta="Verify the badge">
+      <span class="frame"><img src="media/certs/thumb/claude-code-action.webp" alt="" width="480" height="480" loading="lazy"></span>
+      <span class="cap"><b>Claude Code in action</b><span>Claude Academy, December 2026</span></span>
     </a></li>
   </ul>
 </section>

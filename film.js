@@ -559,7 +559,7 @@
       vOrg.textContent = b.dataset.org || '';
       var href = b.dataset.href || b.getAttribute('href');
       vLink.href = href;
-      vLink.textContent = /^https?:/.test(href) ? 'Read it on SSRN' : 'Open the original';
+      vLink.textContent = b.dataset.cta || (/^https?:/.test(href) ? 'Read it on SSRN' : 'Open the original');
       viewer.showModal();
       if (vImg.complete && vImg.naturalWidth) vImg.onload();
     };

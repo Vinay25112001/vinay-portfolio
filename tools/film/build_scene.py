@@ -1065,6 +1065,43 @@ def wall_title(body, cx, face_y, z):
     return letters
 
 
+def medallion(cid, path, d, centre, facing=-1):
+    """A course badge as a struck medal: an enamel face carrying the issued badge art, in a satin-gold
+    rim on a short stand-off, so it reads as a badge and not as another framed certificate. Records its
+    square for the page's click targets."""
+    x, y, z = centre
+    r = d / 2
+    g = empty('badge ' + cid, (x, y, z), wall_rot(facing))
+    if 'satin_gold' not in MAT:
+        MAT['satin_gold'] = principled('satin gold', (0.95, 0.68, 0.30), 0.32, metal=1.0)
+    # body: a short gold drum standing off the felt (its shadow lifts the medal off the wall)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=r + 0.010, depth=0.012, location=(0, 0, 0.006))
+    bpy.context.object.name = 'badge body ' + cid
+    finish(bpy.context.object, MAT['satin_gold'], bevel=0.002, parent=g)
+    # rim: a rounded gold bead round the face
+    bpy.ops.mesh.primitive_torus_add(major_segments=96, minor_segments=12, major_radius=r + 0.004, minor_radius=0.0055,
+                                     location=(0, 0, 0.0125))
+    bpy.context.object.name = 'badge rim ' + cid
+    finish(bpy.context.object, MAT['satin_gold'], parent=g)
+    # face: a disc whose UVs take the inscribed circle of the square badge picture
+    me = bpy.data.meshes.new('badge face ' + cid)
+    bm = bmesh.new()
+    bmesh.ops.create_circle(bm, cap_ends=True, cap_tris=False, segments=96, radius=r)
+    uv = bm.loops.layers.uv.new()
+    for f in bm.faces:
+        for lp in f.loops:
+            co = lp.vert.co
+            lp[uv].uv = (0.5 + co.x / d, 0.5 + co.y / d)
+    bm.to_mesh(me)
+    bm.free()
+    face = bpy.data.objects.new('badge face ' + cid, me)
+    face.location = (0, 0, 0.0122)
+    link(face, g)
+    me.materials.append(image_material('badge ' + cid, path, rough=0.45, sss=0.0, dim=0.75))   # the wash would bleach the enamel's colour
+    CERT_FRAMES.append((cid, (x, y, z), d + 0.02, d + 0.02))
+    return g
+
+
 PORTRAIT = {}
 
 
@@ -1080,19 +1117,26 @@ def build_gallery_wall():
     box('wall cap', (WALL_W + 0.04, WALL_T + 0.04, 0.035), (cx, cy, WALL_TOP + 0.0175), MAT['wood'], bevel=0.006)
     for sx in (-1, 1):
         box('wall end', (0.03, WALL_T + 0.02, H), (cx + sx * (WALL_W / 2 + 0.005), cy, BENCH_Z + H / 2), MAT['wood'], bevel=0.004)
-    # ---- front face: 14 certificates and the two papers
+    # ---- front face: 15 certificates, the two papers and two course badges. Seven columns 0.48 apart: the
+    # top two rows hold two columns a side (the four SOLIDWORKS certificates top left), the papers stand in
+    # the middle between the badges, and the bottom row runs all seven across. The outer frames stay inside
+    # a 16:10 screen's crop of the film.
     I = IMG
     fy = cy - WALL_T / 2 - 0.002
-    certs = ['solidworks-pro', 'solidworks-draw', 'solidworks-assoc', 'additive-mfg', '3d-swym', 'python-ibm',
-             'stk-cert', 'product-dev', 'aircraft-perf', 'mfg-process', 'autocad-cert', 'mars-propulsion',
-             'abyom-rocket', 'ncrtat-conf']
     rows = [2.66, 2.26, 1.86]
-    cols_l, cols_r = [-1.40, -0.88], [0.88, 1.40]
-    spots = [(x, z) for z in rows for x in cols_l] + [(x, z) for z in rows for x in cols_r] + [(-0.25, rows[2]), (0.25, rows[2])]
-    for cid, (x, z) in zip(certs, spots):
-        framed_print(cid, os.path.join(I, 'certs', cid + '.png'), 0.33, (cx + x, fy, z))
-    for cid, path, x in (('ssrn-preprint', os.path.join(I, 'ssrn_p-01.png'), -0.25), ('ijisrt-hoverbike', os.path.join(I, 'hov_p-01.png'), 0.25)):
+    cols = [-1.44, -0.96, -0.48, 0.0, 0.48, 0.96, 1.44]
+    layout = [('solidworks-pro', -1.44, rows[0]), ('solidworks-draw', -0.96, rows[0]),
+              ('stk-cert', 0.96, rows[0]), ('product-dev', 1.44, rows[0]),
+              ('solidworks-assoc', -1.44, rows[1]), ('solidworks-sustain', -0.96, rows[1]),
+              ('aircraft-perf', 0.96, rows[1]), ('mfg-process', 1.44, rows[1])]
+    layout += list(zip(['additive-mfg', '3d-swym', 'abyom-rocket', 'ncrtat-conf', 'mars-propulsion', 'autocad-cert', 'python-ibm'],
+                       cols, [rows[2]] * 7))
+    for cid, x, z in layout:
+        framed_print(cid, os.path.join(I, 'certs', cid + '.png'), 0.31, (cx + x, fy, z))
+    for cid, path, x in (('ssrn-preprint', os.path.join(I, 'ssrn_p-01.png'), -0.245), ('ijisrt-hoverbike', os.path.join(I, 'hov_p-01.png'), 0.245)):
         framed_print(cid, path, 0.30, (cx + x, fy, 2.46), mat_border=0.04, moulding=0.025)
+    for cid, x in (('claude-code-101', -0.605), ('claude-code-action', 0.605)):
+        medallion(cid, os.path.join(I, 'badges', cid + '.png'), 0.19, (cx + x, fy, 2.46))
     # lighting bar: a slim bronze bar on two arms above the frames, washing down the face
     by = cy - WALL_T / 2 - 0.34
     box('light bar', (3.6, 0.05, 0.03), (cx, by, WALL_TOP - 0.06), MAT['bronze'], bevel=0.006)
